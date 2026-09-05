@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+torch
+tqdm
+recbole
+requests
+jsonlines
+numba
+transformers
+peft
+zhipuai
