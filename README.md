@@ -1,6 +1,6 @@
 # CoARS
 
-CoARS is a compact research codebase for agent-based recommendation. This public version keeps the agent recommenders and the SASRec tool model, and removes the adversarial attack/detection modules from the original working directory.
+CoARS is a compact research codebase for agent-based recommendation.
 
 ## What Is Included
 
@@ -117,7 +117,3 @@ Common options:
 ├── main.py
 └── requirements.txt
 ```
-
-## Notes
-
-This release intentionally excludes attack and fake-user detection code. Checkpoints and run artifacts are written under `modelsaved/` during experiments and should not be committed.
