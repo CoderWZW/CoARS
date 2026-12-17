@@ -15,43 +15,6 @@ CoARS introduces two complementary learning schemes:
 
 The framework optimizes a RecAgent policy and a shared UserAgent policy via separate LoRA adapters. At inference time, the agents perform multi-turn candidate reranking without teacher-side corrections.
 
-```mermaid
-flowchart LR
-    H[User history] --> S[SASRec candidate set]
-    S --> R[RecAgent]
-    R -->|Recommendation and rationale| U[UserAgent]
-    U -->|Feedback and rationale| R
-    R --> T[Interaction trajectory]
-    U --> T
-    T --> IR[Interaction reward]
-    T --> SD[Self-distilled credit assignment]
-    IR --> L[LoRA policy updates]
-    SD --> L
-    L --> R
-    L --> U
-```
-
-## Experimental Results
-
-The paper evaluates CoARS on LastFM, MovieLens (100K), and Amazon Musical Instruments, with Qwen3-4B and Qwen3-8B as trainable LLM backbones. GPT-5.4-mini is used only for baselines that do not require parameter updates.
-
-Selected results from Tables III and IV (averaged across five runs):
-
-| Backbone | Metric | LastFM | MovieLens | Instruments |
-| :--- | :--- | ---: | ---: | ---: |
-| Qwen3-4B | Hit@1 | 0.1838 | 0.1505 | 0.2712 |
-| Qwen3-4B | UserAgent F1 | 0.2164 | 0.1954 | 0.2854 |
-| Qwen3-8B | Hit@1 | 0.2212 | 0.2631 | 0.3470 |
-| Qwen3-8B | UserAgent F1 | 0.3145 | 0.2974 | 0.3812 |
-
-Top-5 results for CoARS with Qwen3-8B (Table VIII):
-
-| Metric | LastFM | MovieLens | Instruments |
-| :--- | ---: | ---: | ---: |
-| Hit@5 | 0.3384 | 0.4272 | 0.4638 |
-| NDCG@5 | 0.2679 | 0.2415 | 0.2457 |
-
-**Evaluation protocol.** These agentic results concern controlled reranking of 20 candidates (the observed next item and 19 SASRec-ranked items), not end-to-end full-catalog retrieval. Hit@1 measures whether the final selected item matches the observed next item. UserAgent F1 measures agreement with target-induced accept/reject labels, not the overall realism of an individual user. Top-5 results in the paper come from separate inference runs that continue past click responses and rank items by acceptance strength.
 
 ## Installation
 
