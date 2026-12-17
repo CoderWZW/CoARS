@@ -1,1 +1,0 @@
-"""Prompt constants for RecoWorld."""

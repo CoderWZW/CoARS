@@ -1,1 +1,0 @@
-"""RecoWorld agent resources."""
